@@ -1,0 +1,25 @@
+{
+  "name": "apick-email-list-cleaner",
+  "version": "1.0.0",
+  "description": "이메일 목록 정리기 — 이메일 주소 목록의 유효성·일회용·무료 메일 여부를 점검해 발송 전 목록을 깨끗하게 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "email-list-cleaner": "bin/email-list-cleaner.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/email-list-cleaner.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "email",
+    "marketing"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

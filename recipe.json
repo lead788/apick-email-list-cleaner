@@ -1,0 +1,99 @@
+{
+  "id": "apick-email-list-cleaner",
+  "bin": "email-list-cleaner",
+  "title": "이메일 목록 정리기",
+  "description": "이메일 주소 목록의 유효성·일회용·무료 메일 여부를 점검해 발송 전 목록을 깨끗하게 만듭니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "이메일",
+    "alias": [
+      "email",
+      "메일"
+    ],
+    "normalize": "email"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/check_email_valid",
+      "params": {
+        "email": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "유효",
+      "path": [
+        "유효성"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "도메인",
+      "path": [
+        "도메인"
+      ]
+    },
+    {
+      "name": "도메인 상태",
+      "path": [
+        "도메인상태"
+      ]
+    },
+    {
+      "name": "일회용",
+      "path": [
+        "일회용이메일여부"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "무료메일",
+      "path": [
+        "무료이메일여부"
+      ],
+      "fmt": "yn"
+    }
+  ],
+  "flags": [
+    {
+      "label": "발송 제외 권장(유효하지 않음)",
+      "when": [
+        {
+          "col": "유효",
+          "op": "eq",
+          "value": "N"
+        },
+        {
+          "col": "처리상태",
+          "op": "eq",
+          "value": "완료"
+        }
+      ]
+    },
+    {
+      "label": "일회용 주소",
+      "when": [
+        {
+          "col": "일회용",
+          "op": "eq",
+          "value": "Y"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "유효",
+      "title": "유효 여부"
+    },
+    {
+      "type": "flagged",
+      "title": "제외 권장"
+    }
+  ]
+}

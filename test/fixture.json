@@ -1,0 +1,56 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "이메일",
+  "sampleCsv": "이메일,메모\r\nUser@Example.com,행1\r\na@b.co,행2\r\n",
+  "sampleValues": [
+    "User@Example.com",
+    "a@b.co"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/check_email_valid": {
+      "이메일": "user@example.com",
+      "유효성": true,
+      "제공자": "google.com",
+      "도메인": "example.com",
+      "도메인상태": "ok",
+      "무료이메일여부": false,
+      "일회용이메일여부": false,
+      "cost": 10
+    }
+  },
+  "expect": {
+    "유효": "Y",
+    "도메인": "example.com"
+  },
+  "expectedRows": [
+    {
+      "입력값": "User@Example.com",
+      "유효": "Y",
+      "도메인": "example.com",
+      "도메인 상태": "ok",
+      "일회용": "N",
+      "무료메일": "N",
+      "처리상태": "완료",
+      "플래그": ""
+    },
+    {
+      "입력값": "a@b.co",
+      "유효": "Y",
+      "도메인": "example.com",
+      "도메인 상태": "ok",
+      "일회용": "N",
+      "무료메일": "N",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/check_email_valid",
+    "/rest/check_email_valid"
+  ],
+  "expectedFirstParams": {
+    "email": "user@example.com"
+  }
+}
